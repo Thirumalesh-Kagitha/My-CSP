@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Climaterra</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container header-content">
+            <div>
+                <h1>Climaterra</h1>
+                <p>Weather-Based Farming Advisor</p>
+            </div>
+            <div class="user-info">
+                <span id="user-name">Farmer</span>
+                <button id="logout-btn" class="btn btn-secondary">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <section class="weather-input">
+                <h2>Get Weather Advice</h2>
+                <form id="weatherForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="location">Location</label>
+                            <input type="text" id="location" name="location" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="crop">Crop Type</label>
+                            <select id="crop" name="crop">
+                                <option value="">Select a crop</option>
+                                <option value="wheat">Wheat</option>
+                                <option value="rice">Rice</option>
+                                <option value="corn">Corn</option>
+                                <option value="tomato">Tomato</option>
+                                <option value="potato">Potato</option>
+                                <option value="soybean">Soybean</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-primary">Get Forecast</button>
+                        </div>
+                    </div>
+                </form>
+            </section>
+
+            <section class="weather-display" id="weather-display" style="display: none;">
+                <h2 id="location-title">Weather Forecast</h2>
+
+                <div class="forecast-container" id="forecast-container">
+                    <!-- Forecast cards will be inserted here by JavaScript -->
+                </div>
+
+                <div class="advice-container" id="advice-container">
+                    <!-- Farming advice will be inserted here by JavaScript -->
+                </div>
+            </section>
+
+            <section class="saved-locations" id="saved-locations" style="display: none;">
+                <h2>Your Saved Locations & Crops</h2>
+                <div id="saved-list">
+                    <!-- Saved locations will be inserted here by JavaScript -->
+                </div>
+            </section>
+        </div>
+        <!-- Search History Section -->
+        <section class="search-history" id="search-history" style="display: none;">
+            <div class="container">
+                <h2>📊 Your Search History</h2>
+                <div id="history-list" class="history-list">
+                    <!-- Search history items will be inserted here -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Saved Locations Section (existing, but will be populated from server) -->
+        <section class="saved-locations" id="saved-locations" style="display: none;">
+            <div class="container">
+                <h2>💾 Your Saved Locations & Crops</h2>
+                <div id="saved-list" class="saved-list">
+                    <!-- Saved locations will be inserted here from server -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Climaterra. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/dashboard.js"></script>
+</body>
+
+</html>
